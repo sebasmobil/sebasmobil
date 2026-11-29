@@ -1192,7 +1192,10 @@ html[data-layout="shelves"] #shFeat { display: flex; }
 html[data-layout="shelves"] .cat-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -.03em; color: var(--text) !important; }
 html[data-layout="shelves"] .sh-nav { display: flex; gap: 6px; }
 .sh-nav button { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border2); background: var(--surface); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; }
-html[data-layout="shelves"] .cat-header .cat-count { margin-left: 10px; margin-right: auto; }
+html[data-layout="shelves"] .cat-header { flex-wrap: wrap; row-gap: 4px; }
+html[data-layout="shelves"] .cat-header .cat-count { margin-left: 10px; white-space: nowrap; }
+html[data-layout="shelves"] .cat-block:not(.has-more):not(.sh-open) .sh-nav { margin-left: auto; }
+html[data-filter]:not([data-filter="all"]) .sh-nav { display: none !important; }
 html[data-layout="shelves"] .apps-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px clamp(16px,4vw,60px) 8px 0; margin-right: calc(-1 * clamp(16px,4vw,60px)); scrollbar-width: none; max-width: none; }
 html[data-layout="shelves"] .apps-grid::-webkit-scrollbar { display: none; }
 html[data-layout="shelves"] .app-card { flex: 0 0 196px; padding: 0; gap: 0; border-radius: 22px; overflow: hidden; scroll-snap-align: start; background: var(--card, var(--surface)); border: 1px solid var(--border); box-shadow: none; min-width: 0; }
@@ -1202,7 +1205,7 @@ html[data-layout="shelves"] .card-icon { width: auto; height: auto; background: 
 html[data-layout="shelves"] .card-icon svg { width: 54px; height: 54px; color: #fff !important; stroke-width: 1.5; }
 html[data-layout="shelves"] .card-name { padding: 14px 16px 0; font-size: 15px; }
 html[data-layout="shelves"] .card-short { padding: 4px 16px 16px; font-size: 12.5px; line-height: 1.45; min-height: 52px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.sh-all { display: none; align-items: center; gap: 4px; border: 0; background: transparent; color: var(--accent); font: 700 13px 'Space Grotesk', sans-serif; padding: 6px 4px; margin-right: 10px; cursor: pointer; white-space: nowrap; }
+.sh-all { display: none; align-items: center; gap: 4px; border: 0; background: transparent; color: var(--accent); font: 700 13px 'Space Grotesk', sans-serif; padding: 6px 4px; margin-left: auto; margin-right: 8px; cursor: pointer; white-space: nowrap; }
 .sh-all::after { content: '›'; font-size: 17px; line-height: 1; }
 .cat-block.sh-open .sh-all::after { content: '‹'; }
 html[data-layout="shelves"] .cat-block.has-more .sh-all, html[data-layout="shelves"] .cat-block.sh-open .sh-all { display: inline-flex; }
@@ -1212,6 +1215,7 @@ html[data-layout="shelves"] .cat-block.sh-open .apps-grid, html[data-filter]:not
 @media (max-width: 600px) {
   html[data-layout="shelves"] .cat-block.sh-open .apps-grid, html[data-filter]:not([data-filter="all"])[data-layout="shelves"] .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   html[data-layout="shelves"] .sh-nav { display: none; }
+  .sh-all { margin-right: 0; }
   .sh-feat { min-height: 190px; padding: 24px 22px; border-radius: 24px; margin-bottom: 22px; }
   .sh-gl { display: none; } .sh-circle { width: 220px; height: 220px; }
   .sh-tx p { font-size: 13.5px; margin-bottom: 16px; }
@@ -1577,7 +1581,7 @@ html[data-layout="panel"] .cat-title { font-family: 'Space Grotesk', sans-serif;
       <div class="info-item"><span class="info-lbl">Lisans</span><span class="info-val"><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3.0</a></span></div>
       <div class="info-item"><span class="info-lbl">Instagram</span><span class="info-val"><a href="https://instagram.com/sebasmobil" target="_blank" rel="noopener">@sebasmobil</a></span></div>
       <div class="info-item"><span class="info-lbl">E-posta</span><span class="info-val"><a href="mailto:sebasmobil@proton.me">sebasmobil@proton.me</a></span></div>
-      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.36</span></div>
+      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.38</span></div>
     </div>
   </div>
 </div>
@@ -1613,7 +1617,7 @@ html[data-layout="panel"] .cat-title { font-family: 'Space Grotesk', sans-serif;
       <div class="wn-handle"></div>
       <div class="wn-header">
         <span class="wn-badge">🆕 Yenilikler</span>
-        <span class="wn-ver">v2.36</span>
+        <span class="wn-ver">v2.38</span>
       </div>
     </div>
     <div class="wn-scroll-wrap">
@@ -1744,7 +1748,7 @@ const apps = {
 };
 
 // ── WHATS NEW ──
-const WN_VERSION = 'v2.36';
+const WN_VERSION = 'v2.38';
 function showWhatsNew() {
   const neverShow = localStorage.getItem('wn_never_' + WN_VERSION) === '1';
   if (neverShow) return;
@@ -3004,6 +3008,28 @@ window.fc = function(cat, btn) {
   lyBuildSeg($('#palettePanel'));
   let saved = 'classic'; try { saved = localStorage.getItem('sbm_layout') || 'classic'; } catch (e) {}
   setLayout(saved, true);
+})();
+
+// ── PALET PANELİ: boş yere dokununca ya da kaydırınca hemen kapansın ──
+// (iPhone Safari, etkileşimsiz boş alanlarda "click" olayını belgeye iletmez; bu yüzden pointerdown/touch kullanılır)
+(function () {
+  const panel = () => document.getElementById('palettePanel');
+  const isOpen = () => { const p = panel(); return !!(p && p.classList.contains('open')); };
+  const close = () => { const p = panel(); if (p) p.classList.remove('open'); };
+  const inside = t => { const w = document.querySelector('.palette-wrap'); return !!(w && t && w.contains(t)); };
+  let swallowUntil = 0;
+  // dışarı dokunuş: paneli kapat ve o dokunuşun altındaki öğeyi çalıştırma
+  document.addEventListener('pointerdown', e => {
+    if (isOpen() && !inside(e.target)) { close(); swallowUntil = Date.now() + 500; }
+  }, true);
+  window.addEventListener('click', e => {
+    if (Date.now() < swallowUntil && !inside(e.target)) { e.stopPropagation(); e.preventDefault(); swallowUntil = 0; }
+  }, true);
+  // kaydırma (parmakla ya da tekerlekle): kapat
+  const onScrollGesture = e => { if (isOpen() && !inside(e.target)) close(); };
+  document.addEventListener('touchmove', onScrollGesture, { capture: true, passive: true });
+  document.addEventListener('wheel', onScrollGesture, { capture: true, passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) close(); });
 })();
 </script>
 </body>
