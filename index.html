@@ -1139,6 +1139,7 @@ html[data-layout] .cat-header, html[data-layout] .section-header { opacity: 1 !i
 html[data-layout] .view-toggle { display: none; }
 html[data-layout] .section-header, html[data-layout] .cat-block { max-width: 1120px; margin-left: auto; margin-right: auto; width: 100%; }
 html[data-layout] .filter-btn { border-radius: 999px; }
+html[data-layout] .cat-block, html[data-layout] .about-section { scroll-margin-top: calc(60px + env(safe-area-inset-top, 0px)); }
 .app-card.sr-hide { display: none !important; }
 .cat-block.sr-empty { display: none !important; }
 #srEmpty { text-align: center; padding: 40px 16px; color: var(--text3); font-size: 14px; }
@@ -1151,7 +1152,7 @@ html[data-layout="home"] #hmTop { display: block; padding: 20px clamp(16px,4vw,6
 .hm-search { display: flex; align-items: center; gap: 10px; max-width: 520px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 16px; color: var(--text3); }
 .hm-search:focus-within { border-color: var(--accent); }
 .hm-search svg { width: 19px; height: 19px; flex: none; }
-.hm-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--text); }
+.hm-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16px; color: var(--text); }
 html[data-layout="home"] .cat-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
 html[data-layout="home"] .apps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 18px 6px; max-width: none; }
 html[data-layout="home"] .app-card { background: transparent; border: 0; box-shadow: none; padding: 0; gap: 8px; align-items: center; text-align: center; border-radius: 0; overflow: visible; min-width: 0; }
@@ -1161,11 +1162,11 @@ html[data-layout="home"] .card-icon { width: 76px; height: 76px; border-radius: 
 html[data-layout="home"] .card-icon svg { width: 34px; height: 34px; color: #fff !important; }
 html[data-layout="home"] .app-card:active .card-icon { transform: scale(.93); }
 html[data-layout="home"] .card-name { font-family: 'Space Grotesk', sans-serif; font-size: 12.5px; font-weight: 600; line-height: 1.25; max-width: 96px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-html[data-layout="home"] body { padding-bottom: 120px; }
-html[data-layout="home"] body.has-dock { padding-bottom: 190px; }
-html[data-layout="home"] #lyDock { display: flex; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 300; gap: 4px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--border2); border-radius: 26px; }
-html[data-layout="home"] body.has-dock #lyDock { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-.ly-dk { width: 68px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; border: 0; border-radius: 17px; background: transparent; color: var(--text2); font: 600 11px 'Space Grotesk', sans-serif; cursor: pointer; }
+html[data-layout="home"] body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+html[data-layout="home"] body.has-dock { padding-bottom: calc(164px + env(safe-area-inset-bottom, 0px)); }
+html[data-layout="home"] #lyDock { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 300; justify-content: center; gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--border2); }
+html[data-layout="home"] body.has-dock #lyDock { bottom: var(--appdock-h, 64px); }
+.ly-dk { flex: 1; max-width: 120px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 0; border: 0; border-radius: 17px; background: transparent; color: var(--text2); font: 600 11px 'Space Grotesk', sans-serif; cursor: pointer; }
 .ly-dk svg { width: 23px; height: 23px; }
 .ly-dk.on { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
 @media (max-width: 600px) {
@@ -1173,8 +1174,6 @@ html[data-layout="home"] body.has-dock #lyDock { bottom: calc(76px + env(safe-ar
   html[data-layout="home"] .card-icon { width: 64px; height: 64px; border-radius: 19px; }
   html[data-layout="home"] .card-icon svg { width: 30px; height: 30px; }
   html[data-layout="home"] .card-name { font-size: 11.5px; max-width: 80px; }
-  html[data-layout="home"] #lyDock { left: 10px; right: 10px; transform: none; justify-content: space-between; padding: 8px; }
-  .ly-dk { flex: 1; width: auto; }
 }
 @media (max-width: 340px) { html[data-layout="home"] .apps-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -1249,6 +1248,7 @@ html[data-layout="panel"] .cat-title { font-family: 'Space Grotesk', sans-serif;
 .pn-search:focus-within { border-color: var(--accent); }
 .pn-search svg { width: 15px; height: 15px; flex: none; }
 .pn-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; color: var(--text); }
+@media (pointer: coarse) { .pn-search input { font-size: 16px; } }
 .pn-search kbd { font: 500 11px 'DM Mono', monospace; border: 1px solid var(--border2); border-radius: 5px; padding: 1px 5px; color: var(--text3); }
 .pn-nv { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text2); font: 500 13.5px 'Space Grotesk', sans-serif; text-align: left; cursor: pointer; }
 .pn-nv:hover { background: var(--surface2); }
@@ -1570,7 +1570,7 @@ html[data-layout="panel"] .cat-title { font-family: 'Space Grotesk', sans-serif;
       <div class="info-item"><span class="info-lbl">Lisans</span><span class="info-val"><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3.0</a></span></div>
       <div class="info-item"><span class="info-lbl">Instagram</span><span class="info-val"><a href="https://instagram.com/sebasmobil" target="_blank" rel="noopener">@sebasmobil</a></span></div>
       <div class="info-item"><span class="info-lbl">E-posta</span><span class="info-val"><a href="mailto:sebasmobil@proton.me">sebasmobil@proton.me</a></span></div>
-      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.34</span></div>
+      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.35</span></div>
     </div>
   </div>
 </div>
@@ -1606,7 +1606,7 @@ html[data-layout="panel"] .cat-title { font-family: 'Space Grotesk', sans-serif;
       <div class="wn-handle"></div>
       <div class="wn-header">
         <span class="wn-badge">🆕 Yenilikler</span>
-        <span class="wn-ver">v2.34</span>
+        <span class="wn-ver">v2.35</span>
       </div>
     </div>
     <div class="wn-scroll-wrap">
@@ -1737,7 +1737,7 @@ const apps = {
 };
 
 // ── WHATS NEW ──
-const WN_VERSION = 'v2.34';
+const WN_VERSION = 'v2.35';
 function showWhatsNew() {
   const neverShow = localStorage.getItem('wn_never_' + WN_VERSION) === '1';
   if (neverShow) return;
@@ -2791,7 +2791,7 @@ window.fc = function(cat, btn) {
     const feat = document.createElement('div'); feat.id = 'shFeat'; feat.className = 'sh-feat';
     top.after(feat);
     const dock = document.createElement('nav'); dock.id = 'lyDock'; dock.setAttribute('aria-label', 'Hızlı gezinme');
-    dock.innerHTML = [['all', 'grid', 'Tümü'], ['fav', 'star', 'Favoriler'], ['search', 'search', 'Ara'], ['look', 'palette', 'Görünüm'], ['about', 'info', 'Hakkında']]
+    dock.innerHTML = [['all', 'grid', 'Tümü'], ['fav', 'star', 'Favoriler'], ['search', 'search', 'Ara'], ['about', 'info', 'Hakkında']]
       .map(a => '<button type="button" class="ly-dk" data-act="' + a[0] + '">' + IC[a[1]] + a[2] + '</button>').join('');
     document.body.appendChild(dock);
     const side = document.createElement('aside'); side.id = 'pnSide'; document.body.appendChild(side);
@@ -2824,7 +2824,6 @@ window.fc = function(cat, btn) {
       '<div class="pn-grp">Kategoriler</div>' +
       Object.keys(CATN).map(k => '<button type="button" class="pn-nv" data-nav="' + k + '"><i style="background:var(--c-' + k + ')"></i><span>' + CATN[k] + '</span><b>' + (c[k] || 0) + '</b></button>').join('') +
       '<div class="pn-sp"></div>' +
-      '<button type="button" class="pn-nv" data-act="look">' + IC.palette + '<span>Görünüm ve renk</span></button>' +
       '<button type="button" class="pn-nv" data-act="about">' + IC.info + '<span>Hakkında</span></button>';
     if (query) { const i = $('#pnSearch'); if (i) i.value = $('#hmSearch').value; }
     syncNav();
@@ -2935,7 +2934,6 @@ window.fc = function(cat, btn) {
       } else { clearSearch(); window.fc(k, k === 'all' ? allBtn() : $('.filter-btn.f-' + k)); }
       return;
     }
-    if (act === 'look') { togglePalette(); return; }
     if (act === 'about') { const s = $('#hakkinda'); if (s) s.scrollIntoView({ behavior: 'smooth' }); return; }
     if (t.closest('#lyDock')) {
       if (act === 'all') { clearSearch(); window.fc('all', allBtn()); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -2943,7 +2941,7 @@ window.fc = function(cat, btn) {
         if (!_getFavs().length) { _showToast('Henüz favori yok. Uygulamaya uzun basıp ekleyebilirsin'); return; }
         clearSearch(); window.fc('all', allBtn());
         const s = $('#sec-fav'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else if (act === 'search') { window.scrollTo({ top: 0, behavior: 'smooth' }); const i = $('#hmSearch'); if (i) i.focus(); }
+      } else if (act === 'search') { window.scrollTo({ top: 0, behavior: 'smooth' }); const i = $('#hmSearch'); if (i) i.focus({ preventScroll: true }); }
     }
   }, true);
   document.addEventListener('dblclick', e => {
@@ -2963,6 +2961,8 @@ window.fc = function(cat, btn) {
   window.renderFavs = function () { _rf.apply(this, arguments); tag(); if ($('#pnSide')) buildSide(); if (query) runSearch(); if (layout === 'panel') { markSel(); renderDetail(); } };
   const _fc3 = window.fc;
   window.fc = function (cat) { _fc3.apply(this, arguments); root.setAttribute('data-filter', cat); syncNav(); if (layout === 'panel') pnEnsure(); };
+  const _ud = window._updateDock;
+  window._updateDock = function () { _ud.apply(this, arguments); const d = document.getElementById('appDock'); root.style.setProperty('--appdock-h', (d && d.classList.contains('show') ? d.offsetHeight : 0) + 'px'); };
   const _oa = window.openApp;
   window.openApp = function (id) { const r = _oa.apply(this, arguments); setTimeout(() => { if (layout === 'shelves') refreshFeat(); if (layout === 'panel') renderDetail(); }, 400); return r; };
 
