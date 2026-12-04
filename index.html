@@ -1329,6 +1329,38 @@ html[data-theme="dark"][data-icons="color"] [data-ic] { box-shadow: 0 0 0 1px rg
 .wn-list li { color: var(--text); }
 .wn-check-label { color: var(--text); }
 </style>
+<!-- SBM-HUB-CSS:BEGIN -->
+<style>
+/* SBM-HUB: Veri merkezi (yedek / öğrenci havuzu / Google Drive) */
+.hub-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;margin-right:8px;flex-shrink:0}
+.hub-btn:hover{border-color:var(--accent)}
+#hubBg{position:fixed;inset:0;z-index:520;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#hubBg.open{opacity:1;pointer-events:all}
+#hubSheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--bg2);border:1px solid var(--border);border-bottom:none;border-radius:24px 24px 0 0;padding:8px 20px 36px;position:relative;-webkit-overflow-scrolling:touch}
+.hub-tabs{display:flex;gap:6px;margin:6px 0 16px;padding-right:40px}
+.hub-tab{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:13px;font-weight:600;cursor:pointer}
+.hub-tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
+.hub-pane{display:none}.hub-pane.on{display:block}
+.hub-h{font-size:15px;font-weight:700;margin:0 0 6px}
+.hub-p{font-size:13px;line-height:1.6;color:var(--text2);margin:0 0 12px}
+.hub-note{font-size:12px;line-height:1.6;color:var(--amber);background:rgba(255,184,63,.08);border:1px solid rgba(255,184,63,.22);border-radius:10px;padding:10px 12px;margin:10px 0}
+.hub-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.hub-b{padding:10px 14px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer}
+.hub-b.p{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
+.hub-b.d{border-color:var(--red);color:var(--red)}
+.hub-b:disabled{opacity:.5;cursor:default}
+.hub-chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);padding:5px 0}
+.hub-chk input{width:17px;height:17px;accent-color:var(--accent)}
+.hub-list{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:10px 0}
+.hub-li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);font-size:13px}
+.hub-li:last-child{border-bottom:none}
+.hub-li .n{flex:1;min-width:0}
+.hub-li .s{font-size:11px;color:var(--text3);white-space:nowrap}
+.hub-st{font-size:12px;color:var(--text2);min-height:18px;margin-top:6px}
+.hub-in{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:16px}
+.hub-sel{padding:9px 10px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:14px}
+</style>
+<!-- SBM-HUB-CSS:END -->
 </head>
 <body>
 
@@ -1344,6 +1376,7 @@ html[data-theme="dark"][data-icons="color"] [data-ic] { box-shadow: 0 0 0 1px rg
     <a href="#hakkinda">Hakkında</a>
   </nav>
   <div id="themeToast" class="theme-toast"></div>
+  <button class="hub-btn" id="hubBtn" type="button" onclick="SBM_HUB.open()" title="Yedek, öğrenci havuzu, Drive" aria-label="Veri merkezi">🗂️</button>
   <div class="palette-wrap">
     <button class="palette-btn" id="paletteBtn" onclick="togglePalette()" title="Görünüm ve renk" aria-label="Görünüm ve renk">
       <div class="palette-btn-dots" id="paletteDots"></div>
@@ -1634,7 +1667,7 @@ html[data-theme="dark"][data-icons="color"] [data-ic] { box-shadow: 0 0 0 1px rg
       <div class="info-item"><span class="info-lbl">Lisans</span><span class="info-val"><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3.0</a></span></div>
       <div class="info-item"><span class="info-lbl">Instagram</span><span class="info-val"><a href="https://instagram.com/sebasmobil" target="_blank" rel="noopener">@sebasmobil</a></span></div>
       <div class="info-item"><span class="info-lbl">E-posta</span><span class="info-val"><a href="mailto:sebasmobil@proton.me">sebasmobil@proton.me</a></span></div>
-      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.43</span></div>
+      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.44</span></div>
     </div>
   </div>
 </div>
@@ -1670,12 +1703,14 @@ html[data-theme="dark"][data-icons="color"] [data-ic] { box-shadow: 0 0 0 1px rg
       <div class="wn-handle"></div>
       <div class="wn-header">
         <span class="wn-badge">🆕 Yenilikler</span>
-        <span class="wn-ver">v2.43</span>
+        <span class="wn-ver">v2.44</span>
       </div>
     </div>
     <div class="wn-scroll-wrap">
       <div class="wn-scroll" id="wnScroll">
         <ul class="wn-list">
+          <li>🗂️ Yeni: Veri merkezi (üstteki 🗂️ düğmesi) — tüm uygulamaları tek dosyada yedekleyin, ortak öğrenci havuzunu yönetin, isteğe bağlı Google Drive eşitleyin</li>
+          <li>🎨 Açık/koyu tema ve renk artık tüm uygulamalarla ortak</li>
 
           <li>🚗 Yeni uygulama: Araç Takip. Yakıt, sigorta, bakım ve tüm araç masraflarını takip edin</li>
           <li>✨ Yeni düzenler eklendi: Ana Ekran, Panel ve Raflar. Üstteki "Görünüm ve renk" düğmesinden seçilir</li>
@@ -1803,7 +1838,7 @@ const apps = {
 };
 
 // ── WHATS NEW ──
-const WN_VERSION = 'v2.43';
+const WN_VERSION = 'v2.44';
 function showWhatsNew() {
   const neverShow = localStorage.getItem('wn_never_' + WN_VERSION) === '1';
   if (neverShow) return;
@@ -2513,6 +2548,23 @@ _sysDark.addEventListener('change', e => {
   }
 });
 
+// Ortak tema: başka bir sekme/uygulama (iframe) temayı değiştirince burada da uygula
+window.addEventListener('storage', e => {
+  try {
+    if (e.key === null || e.key === 'sbm_theme') {
+      const sv = localStorage.getItem('sbm_theme');
+      const mode = (sv === 'light' || sv === 'dark') ? sv : 'auto';
+      _applyTheme(mode === 'auto' ? (_sysDark.matches ? 'dark' : 'light') : mode);
+      _updateThemeBtn(mode);
+    }
+    if (e.key === null || e.key === 'sbm_color' || e.key === 'sbm_color_custom') {
+      const c = localStorage.getItem('sbm_color') || 'blue';
+      if (c === 'custom') applyCustom(localStorage.getItem('sbm_color_custom') || customHex);
+      else if (palettes.some(p => p.id === c)) applyColor(c);
+    }
+  } catch (err) {}
+});
+
 /* ── PALETTE (düz renkler + özel renk) ── */
 const palettes = [
   { id:'blue',   label:'Mavi',      dark:'#5b8eff', light:'#3a6ef5' },
@@ -3120,5 +3172,528 @@ window.fc = function(cat, btn) {
   };
 })();
 </script>
+<!-- SBM-HUB:BEGIN -->
+<div id="hubBg" onclick="if(event.target===this)SBM_HUB.close()"><div id="hubSheet"><div class="modal-handle"></div><button class="modal-close" type="button" onclick="SBM_HUB.close()" aria-label="Kapat">✕</button><div id="hubBody"></div></div></div>
+<script>
+/* SBM-HUB core: sekmeli veri merkezi */
+(function(){
+  var tabs=[];
+  window.SBM_HUB={
+    addTab:function(id,label,build){tabs.push({id:id,label:label,build:build});},
+    open:function(id){
+      var bg=document.getElementById('hubBg');
+      if(!bg._built){
+        var th='',tp='';
+        tabs.forEach(function(t,i){th+='<button class="hub-tab'+(i?'':' on')+'" data-t="'+t.id+'" type="button">'+t.label+'</button>';tp+='<div class="hub-pane'+(i?'':' on')+'" id="hubPane_'+t.id+'"></div>';});
+        document.getElementById('hubBody').innerHTML='<div class="hub-tabs">'+th+'</div>'+tp;
+        tabs.forEach(function(t){try{t.build(document.getElementById('hubPane_'+t.id));}catch(e){console.error(e);}});
+        document.querySelectorAll('.hub-tab').forEach(function(b){b.onclick=function(){SBM_HUB.show(b.dataset.t);};});
+        bg._built=true;
+      }
+      bg.classList.add('open');document.body.style.overflow='hidden';
+      SBM_HUB.show(id||(tabs[0]&&tabs[0].id));
+    },
+    show:function(id){
+      document.querySelectorAll('.hub-tab').forEach(function(b){b.classList.toggle('on',b.dataset.t===id);});
+      tabs.forEach(function(t){var p=document.getElementById('hubPane_'+t.id);if(p)p.classList.toggle('on',t.id===id);if(t.id===id&&t.onShow){try{t.onShow();}catch(e){}}});
+    },
+    onShow:function(id,fn){tabs.forEach(function(t){if(t.id===id)t.onShow=fn;});},
+    close:function(){document.getElementById('hubBg').classList.remove('open');document.body.style.overflow='';}
+  };
+})();
+
+/* SBM-BACKUP: tüm uygulamaların verisini tek dosyada yedekle / geri yükle */
+(function(){
+  var FMT='sebasmobil-yedek', FV=1;
+  var G=[
+    {id:'ortak',n:'Ortak ayarlar (tema, düzen, favoriler)',ico:'🎨',ls:['sbm_']},
+    {id:'sogretmen',n:'S-Öğretmen',ico:'👩‍🏫',ls:['ogretmen_']},
+    {id:'hizlinotgirisi',n:'Hızlı Not Girişi',ico:'⚡',ls:['hng']},
+    {id:'soturma',n:'Sınıf Düzeni',ico:'🪑',ls:['sod_']},
+    {id:'nobetcizelgesi',n:'Nöbet Çizelgesi',ico:'📋',ls:['nbt_']},
+    {id:'skatilim',n:'S-Katılım',ico:'🎯',ls:['profil_','_profilListesi','_aktifProfilId','_subToggle_','_acc_','_hataLog']},
+    {id:'seyyarkutuphane',n:'Seyyar Kütüphane',ico:'📚',ls:['kb-']},
+    {id:'solcekler',n:'S-Ölçekler',ico:'✅',ls:['hayme_','olcek_']},
+    {id:'ssinav',n:'S-Sınav',ico:'📝',ls:['dayNight','titleArchive','descArchive','footerArchive','lastText_','sinav_','cl_noshow_'],idb:['SinavProDB'],big:true},
+    {id:'pdfduzenleyici',n:'PDF Düzenleyici',ico:'📄',ls:['yt_'],idb:['yazili-toparlayici'],big:true},
+    {id:'splanolus',n:'S-Plan Oluştur',ico:'📊',ls:['sp_']},
+    {id:'smuzik',n:'S-Müzik (şarkı dosyaları hariç)',ico:'🎵',ls:['smzk_']},
+    {id:'notlarim',n:'Notlarım',ico:'📝',ls:['notlarim_']},
+    {id:'starim',n:'S-Tarım',ico:'🌱',ls:['tarim']},
+    {id:'aractakip',n:'Araç Takip',ico:'🚗',ls:['sm_arac_']},
+    {id:'ringcut',n:'Zil Sesi',ico:'🎵',ls:['ringcut-']},
+    {id:'sokey101',n:'S-Okey101',ico:'🀄',ls:['okey101_']},
+    {id:'sudoku',n:'Sudoku',ico:'🔢',ls:['sudokumaster_']},
+    {id:'satranc',n:'Satranç',ico:'♟️',ls:['chess_']},
+    {id:'matematik',n:'Matematik',ico:'➕',ls:['mathstar_']},
+    {id:'hafiza',n:'Hafıza Kartı',ico:'🃏',ls:['catOpen','soundOn']},
+    {id:'kelimeavcisi',n:'Kelime Avcısı',ico:'🔤',ls:['kelimeAvcisi_']},
+    {id:'numarayakala',n:'Numara Yakala',ico:'🎯',ls:['nk_']},
+    {id:'sayiavcisi',n:'Sayı Avcısı',ico:'🔢',ls:['sayiavci_']},
+    {id:'alerjitakip',n:'Alerji Takip',ico:'🛡️',ls:['alerji-','icecek-'],health:true},
+    {id:'bebektakip',n:'Bebek Takip',ico:'👶',ls:['bebekTakip','dashLayout'],health:true},
+    {id:'diyettakip',n:'Diyet Takip',ico:'🥗',ls:['s_diyet_'],health:true},
+    {id:'diger',n:'Diğer (tanınmayan anahtarlar)',ico:'📦',ls:[]}
+  ];
+  // Yedeğe ASLA girmeyenler: giriş kodları, kilit bilgileri, Google belirteçleri, geçici anahtarlar
+  var DENY=[/^unlocked_/,/^ogretmen_access$/,/^sebasGirisKodu$/,/_kilit_/,/^wn_never_/,/^sbm_gd_/,/^__t$/];
+  function denied(k){for(var i=0;i<DENY.length;i++)if(DENY[i].test(k))return true;return false;}
+  function groupOf(k){
+    for(var i=0;i<G.length;i++){var p=G[i].ls;for(var j=0;j<p.length;j++){var x=p[j];if(k===x||k.indexOf(x)===0)return G[i].id;}}
+    return 'diger';
+  }
+  function lsByGroup(){
+    var out={};G.forEach(function(g){out[g.id]={};});
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(denied(k))continue;out[groupOf(k)][k]=localStorage.getItem(k);}
+    return out;
+  }
+  function bytes(o){var n=0;for(var k in o)n+=k.length+(o[k]||'').length;return n;}
+  function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?Math.round(n/1024)+' KB':n+' B';}
+  /* ── IndexedDB ── */
+  function dbExists(name){return new Promise(function(res){
+    var ex=true,r;try{r=indexedDB.open(name);}catch(e){return res(false);}
+    r.onupgradeneeded=function(){ex=false;try{r.transaction.abort();}catch(e){}};
+    r.onsuccess=function(){try{r.result.close();}catch(e){}res(ex);};
+    r.onerror=function(){res(false);};r.onblocked=function(){res(ex);};
+  });}
+  function b64(blob){return new Promise(function(res,rej){var f=new FileReader();f.onload=function(){var s=String(f.result);res(s.slice(s.indexOf(',')+1));};f.onerror=rej;f.readAsDataURL(blob);});}
+  function unb64(d,type){var bin=atob(d),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+  async function ser(v){
+    if(v===null||typeof v!=='object')return v;
+    if(v instanceof Blob){return{__t:'blob',type:v.type,d:await b64(v)};}
+    if(v instanceof ArrayBuffer){return{__t:'ab',d:await b64(new Blob([v]))};}
+    if(ArrayBuffer.isView(v)){return{__t:'ta',c:v.constructor.name,d:await b64(new Blob([v.buffer.slice(v.byteOffset,v.byteOffset+v.byteLength)]))};}
+    if(v instanceof Date)return{__t:'date',d:+v};
+    if(Array.isArray(v)){var a=[];for(var i=0;i<v.length;i++)a.push(await ser(v[i]));return a;}
+    var o={};for(var k in v)o[k]=await ser(v[k]);if(o.__t!==undefined){o={__esc:o};}return o;
+  }
+  function de(v){
+    if(v===null||typeof v!=='object')return v;
+    if(Array.isArray(v))return v.map(de);
+    if(v.__esc)return de(v.__esc);
+    if(v.__t==='blob')return new Blob([unb64(v.d)],{type:v.type});
+    if(v.__t==='ab')return unb64(v.d).buffer;
+    if(v.__t==='ta'){var u=unb64(v.d);var C=window[v.c]||Uint8Array;return new C(u.buffer);}
+    if(v.__t==='date')return new Date(v.d);
+    var o={};for(var k in v)o[k]=de(v[k]);return o;
+  }
+  async function dumpDb(name){
+    var db=await new Promise(function(res,rej){var r=indexedDB.open(name);r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});
+    var out={version:db.version,stores:{}};
+    var names=Array.prototype.slice.call(db.objectStoreNames);
+    for(var si=0;si<names.length;si++){
+      var sn=names[si];
+      var info=await new Promise(function(res,rej){
+        var tx=db.transaction(sn,'readonly'),st=tx.objectStore(sn);
+        var meta={keyPath:st.keyPath,autoIncrement:st.autoIncrement,indexes:Array.prototype.map.call(st.indexNames,function(n){var ix=st.index(n);return{name:n,keyPath:ix.keyPath,unique:ix.unique,multiEntry:ix.multiEntry};}),recs:[]};
+        var rows=[];
+        var cr=st.openCursor();
+        cr.onsuccess=function(){var c=cr.result;if(c){rows.push({k:c.key,v:c.value});c.continue();}};
+        tx.oncomplete=function(){meta.rows=rows;res(meta);};tx.onerror=function(){rej(tx.error);};
+      });
+      var rows=[];
+      for(var i=0;i<info.rows.length;i++){rows.push({k:await ser(info.rows[i].k),v:await ser(info.rows[i].v)});}
+      out.stores[sn]={keyPath:info.keyPath,autoIncrement:info.autoIncrement,indexes:info.indexes,rows:rows};
+    }
+    db.close();return out;
+  }
+  function putAll(db,sn,sd){return new Promise(function(res,rej){
+    var tx=db.transaction(sn,'readwrite'),st=tx.objectStore(sn);st.clear();
+    sd.rows.forEach(function(r){try{if(st.keyPath!==null&&st.keyPath!==undefined)st.put(de(r.v));else st.put(de(r.v),de(r.k));}catch(e){}});
+    tx.oncomplete=res;tx.onerror=function(){rej(tx.error);};tx.onabort=function(){rej(tx.error||new Error('abort'));};
+  });}
+  async function restoreDb(name,d){
+    var ex=await dbExists(name),skipped=[];
+    var db=await new Promise(function(res,rej){
+      var r=ex?indexedDB.open(name):indexedDB.open(name,d.version||1);
+      r.onupgradeneeded=function(){var db=r.result;if(ex)return;
+        Object.keys(d.stores).forEach(function(sn){var s=d.stores[sn];var st=db.createObjectStore(sn,{keyPath:s.keyPath===undefined?null:s.keyPath,autoIncrement:!!s.autoIncrement});
+          (s.indexes||[]).forEach(function(ix){try{st.createIndex(ix.name,ix.keyPath,{unique:ix.unique,multiEntry:ix.multiEntry});}catch(e){}});});};
+      r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};r.onblocked=function(){};
+    });
+    for(var sn in d.stores){
+      if(!db.objectStoreNames.contains(sn)){skipped.push(sn);continue;}
+      await putAll(db,sn,d.stores[sn]);
+    }
+    db.close();return skipped;
+  }
+  /* ── dışa aktar ── */
+  async function collect(opt){
+    opt=opt||{};
+    var ls=lsByGroup(),out={format:FMT,v:FV,created:new Date().toISOString(),origin:location.origin,groups:{}};
+    for(var i=0;i<G.length;i++){
+      var g=G[i];
+      if(opt.only&&opt.only.indexOf(g.id)<0)continue;
+      if(opt.skipHealth&&g.health)continue;
+      var e={ls:ls[g.id]};
+      if(g.idb&&opt.idb!==false){
+        e.idb={};
+        for(var j=0;j<g.idb.length;j++){
+          try{if(await dbExists(g.idb[j]))e.idb[g.idb[j]]=await dumpDb(g.idb[j]);}catch(err){console.warn('idb',g.idb[j],err);}
+        }
+      }
+      if(!Object.keys(e.ls).length&&!(e.idb&&Object.keys(e.idb).length))continue;
+      out.groups[g.id]=e;
+    }
+    return out;
+  }
+  async function restore(data,ids,report){
+    if(!data||data.format!==FMT)throw new Error('Bu dosya sebasmobil yedeği değil.');
+    var done=[],notes=[];
+    for(var i=0;i<G.length;i++){
+      var g=G[i];if(ids.indexOf(g.id)<0||!data.groups[g.id])continue;
+      var e=data.groups[g.id];
+      // önce grubun mevcut anahtarlarını temizle (reddedilenlere dokunma)
+      var cur=lsByGroup()[g.id];for(var k in cur)localStorage.removeItem(k);
+      for(var k2 in e.ls){if(denied(k2))continue;try{localStorage.setItem(k2,e.ls[k2]);}catch(err){notes.push(g.n+': '+k2+' yazılamadı (alan dolu?)');}}
+      if(e.idb){for(var dn in e.idb){try{var sk=await restoreDb(dn,e.idb[dn]);if(sk.length)notes.push(g.n+': '+sk.join(', ')+' bölümü atlandı');}catch(err){notes.push(g.n+': veritabanı yazılamadı ('+(err&&err.message||err)+')');}}}
+      done.push(g.id);if(report)report(g.n);
+    }
+    return{done:done,notes:notes};
+  }
+  window.SBM_BK={groups:G,collect:collect,restore:restore,lsByGroup:lsByGroup,fmt:fmt,bytes:bytes,denied:denied,groupOf:groupOf};
+
+  /* ── arayüz ── */
+  SBM_HUB.addTab('yedek','💾 Yedek',function(p){
+    p.innerHTML='<h3 class="hub-h">Her şeyi tek dosyada yedekle</h3>'+
+    '<p class="hub-p">Tüm uygulamaların verisi bu cihazdaki tarayıcı depolamasından okunur ve tek bir dosyaya yazılır. Uygulamaların kendi yedek/geri yükleme düğmeleri aynen çalışmaya devam eder.</p>'+
+    '<label class="hub-chk"><input type="checkbox" id="bkBig" checked> Büyük veriler dahil (S-Sınav fotoğrafları, PDF Düzenleyici)</label>'+
+    '<label class="hub-chk"><input type="checkbox" id="bkHealth" checked> Sağlık uygulamaları dahil (Bebek, Diyet, Alerji)</label>'+
+    '<div class="hub-row"><button class="hub-b p" id="bkGo" type="button">⬇ Yedeği indir</button></div>'+
+    '<div class="hub-st" id="bkSt"></div>'+
+    '<div class="hub-list" id="bkList"></div>'+
+    '<div class="hub-note">Yedeğe girmeyenler: giriş kodları ve kilit bilgileri, S-Müzik şarkı dosyaları. Yedek dosyasını güvenli bir yerde saklayın; içinde kişisel verileriniz bulunur.</div>'+
+    '<h3 class="hub-h" style="margin-top:20px">Yedekten geri yükle</h3>'+
+    '<p class="hub-p">Daha önce indirdiğiniz yedek dosyasını seçin, hangi uygulamaların geri yükleneceğini işaretleyin.</p>'+
+    '<div class="hub-row"><button class="hub-b" id="bkPick" type="button">📂 Yedek dosyası seç</button><input type="file" id="bkFile" accept=".json,application/json" style="display:none"></div>'+
+    '<div id="bkRestore"></div>';
+    var st=p.querySelector('#bkSt');
+    function status(t){st.textContent=t;}
+    function scan(){
+      var ls=lsByGroup(),h='';
+      G.forEach(function(g){var n=Object.keys(ls[g.id]).length;if(!n&&!g.idb)return;
+        h+='<div class="hub-li"><span>'+g.ico+'</span><span class="n">'+g.n+'</span><span class="s">'+n+' kayıt · '+fmt(bytes(ls[g.id]))+(g.idb?' + veritabanı':'')+'</span></div>';});
+      p.querySelector('#bkList').innerHTML=h||'<div class="hub-li"><span class="n">Henüz saklanan veri yok.</span></div>';
+    }
+    SBM_HUB.onShow('yedek',scan);scan();
+    p.querySelector('#bkGo').onclick=async function(){
+      var b=this;b.disabled=true;status('Hazırlanıyor…');
+      try{
+        var data=await collect({idb:p.querySelector('#bkBig').checked,skipHealth:!p.querySelector('#bkHealth').checked});
+        var blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+        var d=new Date(),pad=function(n){return String(n).padStart(2,'0');};
+        var name='sebasmobil-yedek-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+        var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+        status('✓ '+name+' indirildi ('+fmt(blob.size)+')');
+      }catch(e){status('Yedek alınamadı: '+(e&&e.message||e));}
+      b.disabled=false;
+    };
+    p.querySelector('#bkPick').onclick=function(){p.querySelector('#bkFile').click();};
+    function restoreUi(box,data){
+      if(data.format!==FMT)throw new Error('Bu dosya sebasmobil yedeği değil.');
+      var h='<div class="hub-list">';
+      G.forEach(function(g){var e=data.groups[g.id];if(!e)return;var n=Object.keys(e.ls||{}).length,dn=e.idb?Object.keys(e.idb).length:0;
+        h+='<label class="hub-li"><input type="checkbox" class="bkSel" data-id="'+g.id+'" checked><span>'+g.ico+'</span><span class="n">'+g.n+'</span><span class="s">'+n+' kayıt'+(dn?' + veritabanı':'')+'</span></label>';});
+      h+='</div><div class="hub-note">Seçilen uygulamaların bu cihazdaki mevcut verisi yedektekiyle <b>değiştirilir</b>. Emin değilseniz önce yukarıdan mevcut durumun yedeğini indirin.</div><div class="hub-row"><button class="hub-b d" id="bkDo" type="button">Seçilenleri geri yükle</button></div><div class="hub-st" id="bkRs"></div>';
+      box.innerHTML=h;
+      box.querySelector('#bkDo').onclick=async function(){
+        var ids=[].map.call(box.querySelectorAll('.bkSel:checked'),function(x){return x.dataset.id;});
+        if(!ids.length)return;
+        if(!confirm(ids.length+' uygulamanın verisi yedekten geri yüklenecek. Devam edilsin mi?'))return;
+        this.disabled=true;var rs=box.querySelector('#bkRs');
+        try{
+          var r=await restore(data,ids,function(n){rs.textContent='Geri yüklendi: '+n;});
+          rs.textContent='✓ '+r.done.length+' uygulama geri yüklendi.'+(r.notes.length?' Notlar: '+r.notes.join(' · '):'')+' Sayfa yenileniyor…';
+          setTimeout(function(){location.reload();},r.notes.length?4000:1500);
+        }catch(e){rs.textContent='Hata: '+(e&&e.message||e);this.disabled=false;}
+      };
+    }
+    SBM_BK.restoreUi=restoreUi;
+    p.querySelector('#bkFile').onchange=async function(){
+      var f=this.files[0];this.value='';if(!f)return;
+      var box=p.querySelector('#bkRestore');box.innerHTML='<div class="hub-st">Dosya okunuyor…</div>';
+      try{restoreUi(box,JSON.parse(await f.text()));}catch(e){box.innerHTML='<div class="hub-st">'+(e&&e.message||e)+'</div>';}
+    };
+  });
+})();
+
+(function(){
+  if(window.SBMPool)return;
+  var K='sbm_pool_v1';
+  function uid(){return'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+  function norm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim();}
+  function tr(s){return s.toLocaleUpperCase('tr');}
+  function normCls(c){
+    c=norm(c);if(!c)return'';
+    var m=/^(\d{1,2})\s*[-\/. ]?\s*([A-Za-zÇĞİÖŞÜçğıöşü]{1,3})$/.exec(c);
+    if(m)return m[1]+'/'+tr(m[2]);
+    m=/^(\d{1,2})\.?\s*sınıf\s*[-\/ ]?\s*([A-Za-zÇĞİÖŞÜçğıöşü]{1,3})?$/i.exec(c);
+    if(m)return m[1]+(m[2]?'/'+tr(m[2]):'');
+    return c;
+  }
+  function read(){
+    try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&Array.isArray(o.students))return o;}catch(e){}
+    return{v:1,rev:0,students:[]};
+  }
+  function write(o){o.rev=(o.rev||0)+1;o.updated=Date.now();try{localStorage.setItem(K,JSON.stringify(o));return true;}catch(e){return false;}}
+  function active(o){return(o||read()).students.filter(function(s){return!s.del;});}
+  function key(s){return norm(s.no)+'|'+normCls(s.cls);}
+  window.SBMPool={
+    K:K,uid:uid,norm:norm,normCls:normCls,read:read,write:write,active:active,key:key,
+    classes:function(){var m={};active().forEach(function(s){var c=normCls(s.cls)||'(sınıfsız)';m[c]=(m[c]||0)+1;});
+      return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'tr',{numeric:true});}).map(function(c){return{cls:c,n:m[c]};});},
+    byId:function(id){var r=read().students;for(var i=0;i<r.length;i++)if(r[i].id===id)return r[i];return null;},
+    /* liste: [{no,name,cls,ozel}]; mode: 'add' (ekle/güncelle) | 'replace' (listede olmayanlar silinmiş işaretlenir) */
+    merge:function(list,mode){
+      var o=read(),idx={};o.students.forEach(function(s){idx[key(s)]=s;});
+      var seen={},add=0,upd=0,gone=0,now=Date.now();
+      list.forEach(function(r){
+        var s={no:norm(r.no),name:norm(r.name),cls:normCls(r.cls)};if(!s.name)return;
+        var k=key(s);seen[k]=1;var ex=idx[k];
+        if(ex){var ch=(ex.name!==s.name)||ex.del;ex.name=s.name;if(ex.del){ex.del=0;}if(r.ozel)ex.ozel=1;if(ch){ex.u=now;upd++;}}
+        else{var n={id:uid(),no:s.no,name:s.name,cls:s.cls,u:now};if(r.ozel)n.ozel=1;o.students.push(n);idx[k]=n;add++;}
+      });
+      if(mode==='replace'){o.students.forEach(function(s){if(!s.del&&!seen[key(s)]){s.del=1;s.u=now;gone++;}});}
+      write(o);return{add:add,upd:upd,gone:gone};
+    },
+    remove:function(id){var o=read();o.students.forEach(function(s){if(s.id===id){s.del=1;s.u=Date.now();}});write(o);},
+    save:function(id,f){var o=read(),found=null;o.students.forEach(function(s){if(s.id===id)found=s;});
+      if(!found){found={id:uid(),u:0};o.students.push(found);}
+      found.no=norm(f.no);found.name=norm(f.name);found.cls=normCls(f.cls);found.del=0;found.u=Date.now();if(f.ozel!==undefined){if(f.ozel)found.ozel=1;else delete found.ozel;}
+      write(o);return found;}
+  };
+})();
+
+/* SBM-POOL (ana uygulama): ortak öğrenci havuzu yönetimi */
+SBM_HUB.addTab('havuz','👥 Öğrenciler',function(p){
+  var P=SBMPool;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  p.innerHTML='<h3 class="hub-h">Ortak öğrenci havuzu</h3>'+
+  '<p class="hub-p">Öğrencileri bir kez buraya yükleyin; öğretmen uygulamalarında (S-Öğretmen, Sınıf Düzeni, Hızlı Not, Nöbet, S-Katılım, Seyyar Kütüphane, S-Ölçekler) “Havuzdan çek” ile kullanın. Uygulamaların kendi öğrenci yükleme yolu aynen çalışır.</p>'+
+  '<div class="hub-st" id="plSum"></div>'+
+  '<div class="hub-row"><button class="hub-b p" id="plFile" type="button">📂 Excel / CSV yükle</button><button class="hub-b" id="plPaste" type="button">📋 Yapıştır</button><button class="hub-b" id="plAdd" type="button">+ Elle ekle</button><input type="file" id="plIn" accept=".xlsx,.xls,.csv,.txt" style="display:none"></div>'+
+  '<div id="plWork"></div>'+
+  '<input class="hub-in" id="plQ" placeholder="Havuzda ara…" style="margin-top:8px">'+
+  '<div class="hub-list" id="plList" style="max-height:280px;overflow:auto"></div>'+
+  '<div class="hub-note">Havuzdan bir öğrenciyi silmek, uygulamalardaki kopyalarını <b>silmez</b>; “Havuzla güncelle” ekranında yalnızca uyarı olarak görünür.</div>';
+  var sum=p.querySelector('#plSum'),work=p.querySelector('#plWork'),lst=p.querySelector('#plList'),q=p.querySelector('#plQ');
+  function refresh(){
+    var a=P.active(),cl=P.classes();
+    sum.textContent=a.length?(a.length+' öğrenci · '+cl.map(function(c){return c.cls+' ('+c.n+')';}).join(', ')):'Havuz boş.';
+    var t=P.norm(q.value).toLocaleLowerCase('tr'),rows=a.filter(function(s){return!t||(s.name+' '+s.no+' '+s.cls).toLocaleLowerCase('tr').indexOf(t)>=0;});
+    rows.sort(function(x,y){return P.normCls(x.cls).localeCompare(P.normCls(y.cls),'tr',{numeric:true})||(parseInt(x.no)||0)-(parseInt(y.no)||0)||x.name.localeCompare(y.name,'tr');});
+    lst.innerHTML=rows.slice(0,300).map(function(s){return'<div class="hub-li"><span class="n"><b>'+esc(s.name)+'</b><br><span class="s">'+esc(s.no)+' · '+esc(s.cls||'sınıfsız')+'</span></span><button class="hub-b" data-e="'+s.id+'" type="button">✎</button><button class="hub-b d" data-d="'+s.id+'" type="button">🗑</button></div>';}).join('')||'<div class="hub-li"><span class="n">Kayıt yok.</span></div>';
+    if(rows.length>300)lst.innerHTML+='<div class="hub-li"><span class="s">… ve '+(rows.length-300)+' kayıt daha (aramayı daraltın)</span></div>';
+  }
+  SBM_HUB.onShow('havuz',refresh);refresh();
+  q.oninput=refresh;
+  lst.onclick=function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){var s=P.byId(b.dataset.d);if(s&&confirm(s.name+' havuzdan silinsin mi? (Uygulamalardaki kopyalar silinmez.)')){P.remove(s.id);refresh();}}
+    if(b.dataset.e)edit(P.byId(b.dataset.e));
+  };
+  function edit(s){
+    s=s||{id:null,no:'',name:'',cls:''};
+    work.innerHTML='<div class="hub-list" style="padding:10px"><input class="hub-in" id="eNo" placeholder="Okul no" value="'+esc(s.no)+'" inputmode="numeric" style="margin-bottom:6px"><input class="hub-in" id="eName" placeholder="Ad Soyad" value="'+esc(s.name)+'" style="margin-bottom:6px"><input class="hub-in" id="eCls" placeholder="Sınıf (örn. 6/A)" value="'+esc(s.cls)+'"><div class="hub-row"><button class="hub-b" id="eX" type="button">Vazgeç</button><button class="hub-b p" id="eOk" type="button">Kaydet</button></div></div>';
+    work.querySelector('#eX').onclick=function(){work.innerHTML='';};
+    work.querySelector('#eOk').onclick=function(){
+      var f={no:work.querySelector('#eNo').value,name:work.querySelector('#eName').value,cls:work.querySelector('#eCls').value};
+      if(!P.norm(f.name))return alert('Ad Soyad gerekli');
+      P.save(s.id,f);work.innerHTML='';refresh();
+    };
+  }
+  p.querySelector('#plAdd').onclick=function(){edit(null);};
+  /* ── içe aktarma: satırlar → sütun eşleştirme ── */
+  var rows=[],srcName='';
+  function parseText(t){
+    var lines=t.replace(/\r/g,'').split('\n').filter(function(l){return l.trim();});
+    if(!lines.length)return[];
+    var d=(lines[0].indexOf('\t')>=0)?'\t':(lines[0].split(';').length>=lines[0].split(',').length?';':',');
+    return lines.map(function(l){return l.split(d).map(function(x){return x.replace(/^"|"$/g,'').trim();});});
+  }
+  function loadXlsx(){return new Promise(function(res,rej){
+    if(window.XLSX)return res();
+    var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.onload=res;s.onerror=function(){rej(new Error('Excel bileşeni yüklenemedi (internet gerekli). CSV veya yapıştırma kullanabilirsiniz.'));};document.head.appendChild(s);});}
+  p.querySelector('#plFile').onclick=function(){p.querySelector('#plIn').click();};
+  p.querySelector('#plIn').onchange=async function(){
+    var f=this.files[0];this.value='';if(!f)return;srcName=f.name;
+    try{
+      if(/\.(xlsx|xls)$/i.test(f.name)){await loadXlsx();var wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+        rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});}
+      else rows=parseText(await f.text());
+      rows=rows.filter(function(r){return r.some(function(x){return String(x).trim();});});
+      if(!rows.length)return alert('Dosyada veri yok');
+      mapUi();
+    }catch(e){alert(e.message||e);}
+  };
+  p.querySelector('#plPaste').onclick=function(){
+    work.innerHTML='<div class="hub-list" style="padding:10px"><p class="hub-p" style="margin-bottom:6px">Her satıra bir öğrenci: numara, ad soyad, sınıf (sekme, ; veya , ile ayrılmış). Excel’den kopyalayıp yapıştırabilirsiniz.</p><textarea class="hub-in" id="plTa" rows="6" placeholder="101;Elif Yıldız;6/A"></textarea><div class="hub-row"><button class="hub-b" id="pX" type="button">Vazgeç</button><button class="hub-b p" id="pOk" type="button">Devam</button></div></div>';
+    work.querySelector('#pX').onclick=function(){work.innerHTML='';};
+    work.querySelector('#pOk').onclick=function(){rows=parseText(work.querySelector('#plTa').value);srcName='';if(!rows.length)return;mapUi();};
+  };
+  function nrm(x){return String(x||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');}
+  function mapUi(){
+    var h=rows[0],n=Math.max.apply(null,rows.slice(0,20).map(function(r){return r.length;}));
+    var letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    var opt='<option value="">— yok —</option>';for(var i=0;i<n;i++)opt+='<option value="'+i+'">'+letters[i%26]+': '+esc(String(h[i]==null?'':h[i]).slice(0,22))+'</option>';
+    function gu(re,ex){for(var i=0;i<h.length;i++){var v=nrm(h[i]);if(re.test(v)&&!(ex&&ex.test(v)))return i;}return'';}
+    var m={name:gu(/^(ad|adi|isim)$/),sur:gu(/^soyad(i)?$/),no:gu(/no|numara/),cls:gu(/sinif/),sub:gu(/sube/)};
+    if(m.name==='')m.name=gu(/ad|isim/,/soyad/);
+    work.innerHTML='<div class="hub-list" style="padding:10px"><p class="hub-p" style="margin-bottom:6px">'+esc(srcName)+' · '+rows.length+' satır. Sütunları eşleştirin.</p>'+
+      [['name','Ad / Ad Soyad (zorunlu)'],['sur','Soyad (ayrıysa)'],['no','Okul numarası'],['cls','Sınıf (veya Sınıf/Şube)'],['sub','Şube (ayrıysa)']].map(function(x){return'<label style="font-size:12px;color:var(--text2)">'+x[1]+'</label><select class="hub-sel" id="mp_'+x[0]+'" style="width:100%;margin-bottom:6px">'+opt+'</select>';}).join('')+
+      '<label class="hub-chk"><input type="checkbox" id="mpH" checked> İlk satır başlık</label>'+
+      '<select class="hub-sel" id="mpM" style="width:100%"><option value="add">Havuza ekle / güncelle</option><option value="replace">Listeyi değiştir (dosyada olmayanlar havuzdan silinmiş sayılır)</option></select>'+
+      '<div class="hub-st" id="mpPv"></div><div class="hub-row"><button class="hub-b" id="mpX" type="button">Vazgeç</button><button class="hub-b p" id="mpOk" type="button">Aktar</button></div></div>';
+    for(var k in m)work.querySelector('#mp_'+k).value=m[k];
+    function conv(){
+      var g=function(k){var v=work.querySelector('#mp_'+k).value;return v===''?-1:+v;};
+      var a=g('name'),b=g('sur'),c=g('no'),d=g('cls'),e=g('sub'),H=work.querySelector('#mpH').checked;
+      return rows.slice(H?1:0).map(function(r){var v=function(i){return i<0?'':String(r[i]==null?'':r[i]).trim();};
+        var cl=v(d),sb=v(e).toLocaleUpperCase('tr');if(sb)cl=cl?cl+'/'+sb:sb;
+        return{no:v(c),name:[v(a),v(b)].filter(Boolean).join(' '),cls:cl};}).filter(function(s){return s.name;});
+    }
+    function pv(){var l=conv();work.querySelector('#mpPv').textContent=l.length+' öğrenci aktarılacak. Örnek: '+l.slice(0,3).map(function(s){return s.no+' · '+s.name+' · '+P.normCls(s.cls);}).join(' | ');}
+    work.onchange=pv;pv();
+    work.querySelector('#mpX').onclick=function(){work.innerHTML='';};
+    work.querySelector('#mpOk').onclick=function(){
+      var l=conv();if(!l.length)return alert('Aktarılacak öğrenci yok');
+      var mode=work.querySelector('#mpM').value;
+      if(mode==='replace'&&!confirm('Dosyada olmayan öğrenciler havuzdan silinmiş sayılacak (uygulamalardaki kopyalar silinmez). Devam?'))return;
+      var r=P.merge(l,mode);work.innerHTML='<div class="hub-st">✓ '+r.add+' yeni, '+r.upd+' güncellenen'+(r.gone?', '+r.gone+' havuzdan çıkarılan':'')+' öğrenci.</div>';refresh();
+    };
+  }
+});
+
+/* SBM-DRIVE: isteğe bağlı Google girişi + Drive (appDataFolder) yedeği. Giriş yapılmazsa uygulama tamamen çevrimdışı çalışır. */
+(function(){
+  var SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.email';
+  var FILE='sebasmobil-yedek.json';
+  // Google Cloud'da oluşturduğunuz OAuth istemci kimliğini buraya yazabilir veya ekrandan girebilirsiniz.
+  var DEFAULT_CLIENT_ID='';
+  function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lw(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+  function cid(){return(ls('sbm_gd_cid')||DEFAULT_CLIENT_ID||'').trim();}
+  var tok=null,exp=0,email='';
+  try{var t0=JSON.parse(sessionStorage.getItem('sbm_gd_tok')||'null');if(t0&&t0.exp>Date.now()+60000){tok=t0.t;exp=t0.exp;email=t0.email||'';}}catch(e){}
+  function device(){var d=ls('sbm_gd_dev');if(!d){d='d'+Math.random().toString(36).slice(2,9);lw('sbm_gd_dev',d);}return d;}
+  function sel(){var o={};try{o=JSON.parse(ls('sbm_gd_sel')||'{}');}catch(e){}return o;}
+  function selected(g){var o=sel();return o[g.id]!==undefined?!!o[g.id]:!g.health;}
+  function loadGis(){return new Promise(function(res,rej){
+    if(window.google&&google.accounts&&google.accounts.oauth2)return res();
+    var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+    s.onload=res;s.onerror=function(){rej(new Error('Google bileşeni yüklenemedi. İnternet bağlantısını kontrol edin.'));};document.head.appendChild(s);});}
+  async function token(interactive){
+    if(tok&&Date.now()<exp-60000)return tok;
+    if(!cid())throw new Error('Önce Google istemci kimliğini girin.');
+    await loadGis();
+    return new Promise(function(res,rej){
+      var c=google.accounts.oauth2.initTokenClient({client_id:cid(),scope:SCOPE,
+        callback:async function(r){
+          if(r.error)return rej(new Error(r.error_description||r.error));
+          tok=r.access_token;exp=Date.now()+(r.expires_in||3600)*1000;
+          try{var u=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+tok}}).then(function(x){return x.json();});email=u.email||'';}catch(e){}
+          try{sessionStorage.setItem('sbm_gd_tok',JSON.stringify({t:tok,exp:exp,email:email}));}catch(e){}
+          res(tok);},
+        error_callback:function(e){rej(new Error(e&&e.type==='popup_closed'?'Giriş penceresi kapatıldı.':(e&&e.type)||'Giriş yapılamadı.'));}});
+      c.requestAccessToken({prompt:interactive?'':'none'});
+    });
+  }
+  async function api(path,opt){
+    var t=await token(false);opt=opt||{};opt.headers=Object.assign({Authorization:'Bearer '+t},opt.headers||{});
+    var r=await fetch(path,opt);
+    if(r.status===401){tok=null;exp=0;throw new Error('Oturum süresi doldu, yeniden bağlanın.');}
+    if(!r.ok)throw new Error('Drive hatası '+r.status);
+    return r;
+  }
+  async function find(){
+    var r=await api('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q='+encodeURIComponent("name='"+FILE+"'")+'&fields=files(id,modifiedTime,appProperties,size)&pageSize=1');
+    var j=await r.json();return j.files&&j.files[0]||null;
+  }
+  async function upload(data,existing){
+    var meta={name:FILE,appProperties:{device:device(),ts:String(Date.now())}};
+    if(!existing)meta.parents=['appDataFolder'];
+    var b='sbmb'+Math.random().toString(36).slice(2);
+    var body=new Blob(['--'+b+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+b+'\r\nContent-Type: application/json\r\n\r\n',JSON.stringify(data),'\r\n--'+b+'--']);
+    var url='https://www.googleapis.com/upload/drive/v3/files'+(existing?'/'+existing.id:'')+'?uploadType=multipart&fields=id,modifiedTime';
+    var r=await api(url,{method:existing?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:body});
+    return r.json();
+  }
+  async function backupNow(opt){
+    opt=opt||{};
+    var ex=await find();
+    if(ex&&!opt.force){
+      var last=+ls('sbm_gd_last')||0,rdev=ex.appProperties&&ex.appProperties.device,rts=ex.appProperties&&+ex.appProperties.ts||Date.parse(ex.modifiedTime);
+      if(rdev&&rdev!==device()&&rts>last){
+        if(opt.silent)return{skipped:'conflict'};
+        if(!confirm('Drive’daki yedek başka bir cihazdan daha yeni güncellenmiş.\n\nTamam: Drive’dakinin üzerine bu cihazın verisini yaz.\nİptal: Önce “Drive’dan geri yükle” ile yeni veriyi alın.'))return{skipped:'cancel'};
+      }
+    }
+    var only=SBM_BK.groups.filter(selected).map(function(g){return g.id;});
+    var data=await SBM_BK.collect({only:only,idb:!!ls('sbm_gd_big')});
+    var r=await upload(data,ex);lw('sbm_gd_last',String(Date.now()));return{ok:r,groups:Object.keys(data.groups).length};
+  }
+  async function download(){
+    var ex=await find();if(!ex)throw new Error('Drive’da henüz yedek yok.');
+    var r=await api('https://www.googleapis.com/drive/v3/files/'+ex.id+'?alt=media');
+    return r.json();
+  }
+  window.SBM_DRIVE={backupNow:backupNow,download:download,token:token};
+  /* arayüz */
+  SBM_HUB.addTab('drive','☁️ Drive',function(p){
+    function fmtT(t){return t?new Date(+t).toLocaleString('tr-TR'):'—';}
+    function draw(){
+      var on=tok&&Date.now()<exp;
+      var h='<h3 class="hub-h">Google Drive ile yedekle (isteğe bağlı)</h3><p class="hub-p">Google ile giriş yaparsanız yedeğiniz kendi Drive hesabınızdaki gizli uygulama klasörüne kaydedilir ve başka bir cihazda geri yüklenebilir. Giriş yapmazsanız hiçbir şey internete gönderilmez; her şey çevrimdışı çalışmaya devam eder. Yalnızca bu uygulamanın kendi klasörüne erişilir, Drive’daki diğer dosyalarınıza değil.</p>';
+      if(!cid()){
+        h+='<div class="hub-note"><b>Bir kereye mahsus kurulum:</b> Drive için sizin Google Cloud projenizde bir “OAuth istemci kimliği” gerekir.<br>1) console.cloud.google.com’da proje açın ve “Google Drive API”yi etkinleştirin.<br>2) “OAuth izin ekranı”nı (Harici) doldurup kendi e-postanızı “Test kullanıcısı” ekleyin.<br>3) “Kimlik bilgileri › OAuth istemci kimliği › Web uygulaması” oluşturun; “Yetkili JavaScript kaynakları” alanına <b>'+location.origin+'</b> ekleyin.<br>4) Çıkan istemci kimliğini aşağıya yapıştırın.</div>'+
+        '<input class="hub-in" id="gdCid" placeholder="123456-abc.apps.googleusercontent.com"><div class="hub-row"><button class="hub-b p" id="gdSaveCid" type="button">Kaydet</button></div>';
+      }else{
+        h+='<div class="hub-st">'+(on?'✓ Bağlı'+(email?': '+email:''):'Bağlı değil')+' · Son yedekleme: '+fmtT(ls('sbm_gd_last'))+'</div><div class="hub-row">'+
+        (on?'<button class="hub-b" id="gdOut" type="button">Çıkış</button>':'<button class="hub-b p" id="gdIn" type="button">🔐 Google ile bağlan</button>')+'<button class="hub-b" id="gdCidX" type="button">İstemci kimliğini değiştir</button></div>';
+        h+='<h3 class="hub-h" style="margin-top:14px">Drive’a gidecek uygulamalar</h3><div class="hub-list">';
+        SBM_BK.groups.forEach(function(g){if(g.id==='diger')return;h+='<label class="hub-li"><input type="checkbox" class="gdSel" data-id="'+g.id+'"'+(selected(g)?' checked':'')+'><span>'+g.ico+'</span><span class="n">'+g.n+'</span><span class="s">'+(g.health?'sağlık · varsayılan kapalı':'')+'</span></label>';});
+        h+='</div><label class="hub-chk"><input type="checkbox" id="gdBig"'+(ls('sbm_gd_big')?' checked':'')+'> Büyük veriler dahil (S-Sınav fotoğrafları, PDF Düzenleyici; yavaş olabilir)</label>'+
+        '<label class="hub-chk"><input type="checkbox" id="gdAuto"'+(ls('sbm_gd_auto')?' checked':'')+'> Uygulamayı açınca, oturum açıksa günde bir kez otomatik yedekle</label>'+
+        '<div class="hub-row"><button class="hub-b p" id="gdUp" type="button">⬆ Şimdi Drive’a yedekle</button><button class="hub-b" id="gdDown" type="button">⬇ Drive’dan geri yükle</button></div><div class="hub-st" id="gdSt"></div><div id="gdRes"></div>'+
+        '<div class="hub-note">Giriş kodları ve kilit bilgileri Drive’a hiçbir zaman gönderilmez. Oturum yaklaşık 1 saat sürer; süre dolunca “Google ile bağlan”a tekrar basın.</div>';
+      }
+      p.innerHTML=h;wire();
+    }
+    function st(t){var e=p.querySelector('#gdSt');if(e)e.textContent=t;}
+    function need(){if(!navigator.onLine){st('İnternet bağlantısı yok.');return false;}return true;}
+    function wire(){
+      var q=function(s){return p.querySelector(s);};
+      if(q('#gdSaveCid'))q('#gdSaveCid').onclick=function(){var v=q('#gdCid').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v))return alert('Geçerli bir istemci kimliği girin (…apps.googleusercontent.com).');lw('sbm_gd_cid',v);draw();};
+      if(q('#gdCidX'))q('#gdCidX').onclick=function(){if(confirm('Kayıtlı istemci kimliği silinsin mi?')){lw('sbm_gd_cid',null);tok=null;exp=0;draw();}};
+      if(q('#gdIn'))q('#gdIn').onclick=async function(){if(!need())return;try{await token(true);draw();}catch(e){alert(e.message||e);}};
+      if(q('#gdOut'))q('#gdOut').onclick=function(){try{if(window.google&&google.accounts)google.accounts.oauth2.revoke(tok,function(){});}catch(e){}tok=null;exp=0;email='';try{sessionStorage.removeItem('sbm_gd_tok');}catch(e){}draw();};
+      p.querySelectorAll('.gdSel').forEach(function(c){c.onchange=function(){var o=sel();o[c.dataset.id]=c.checked;lw('sbm_gd_sel',JSON.stringify(o));};});
+      if(q('#gdBig'))q('#gdBig').onchange=function(){lw('sbm_gd_big',this.checked?'1':null);};
+      if(q('#gdAuto'))q('#gdAuto').onchange=function(){lw('sbm_gd_auto',this.checked?'1':null);};
+      if(q('#gdUp'))q('#gdUp').onclick=async function(){
+        if(!need())return;if(!tok){st('Önce Google ile bağlanın.');return;}
+        this.disabled=true;st('Drive’a yedekleniyor…');
+        try{var r=await backupNow();st(r.skipped?'İptal edildi.':'✓ '+r.groups+' uygulamanın verisi Drive’a yedeklendi.');}catch(e){st('Hata: '+(e.message||e));}
+        this.disabled=false;
+      };
+      if(q('#gdDown'))q('#gdDown').onclick=async function(){
+        if(!need())return;if(!tok){st('Önce Google ile bağlanın.');return;}
+        this.disabled=true;st('Drive’dan indiriliyor…');
+        try{var d=await download();st('✓ Yedek indirildi ('+new Date(d.created).toLocaleString('tr-TR')+'). Geri yüklenecekleri seçin.');SBM_BK.restoreUi(q('#gdRes'),d);}catch(e){st('Hata: '+(e.message||e));}
+        this.disabled=false;
+      };
+    }
+    draw();SBM_HUB.onShow('drive',draw);
+  });
+  // Otomatik günlük yedek (yalnızca oturum açıkken ve kullanıcı açtıysa)
+  window.addEventListener('load',function(){setTimeout(async function(){
+    try{if(!ls('sbm_gd_auto')||!tok||!navigator.onLine)return;if(Date.now()-(+ls('sbm_gd_last')||0)<864e5)return;await backupNow({silent:true});}catch(e){}
+  },5000);});
+})();
+
+</script>
+<!-- SBM-HUB:END -->
 </body>
 </html>
