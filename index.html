@@ -1678,11 +1678,12 @@ html[data-theme="dark"][data-icons="color"] [data-ic] { box-shadow: 0 0 0 1px rg
   <div class="about-inner">
     <div class="about-tag">// hakkında</div>
     <p class="about-body"><strong>sebasmobil</strong> — Ücretsiz, reklamsız web uygulamaları. Çevrimdışı çalışır, veri saklamaz.</p>
+    <p class="about-body" style="margin-top:10px"><strong>📢 Duyuru:</strong> Bu proje <strong>1 Temmuz 2027</strong> tarihinde sonlandırılacaktır. Lütfen verilerini Veri merkezinden yedekle. <a href="#" onclick="SBM_SUNSET.show();return false" style="color:var(--accent)">Duyuruyu göster</a></p>
     <div class="info-list">
       <div class="info-item"><span class="info-lbl">Lisans</span><span class="info-val"><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU AGPL v3.0</a></span></div>
       <div class="info-item"><span class="info-lbl">Instagram</span><span class="info-val"><a href="https://instagram.com/sebasmobil" target="_blank" rel="noopener">@sebasmobil</a></span></div>
       <div class="info-item"><span class="info-lbl">E-posta</span><span class="info-val"><a href="mailto:sebasmobil@proton.me">sebasmobil@proton.me</a></span></div>
-      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.50</span></div>
+      <div class="info-item"><span class="info-lbl">Sürüm</span><span class="info-val">v2.53</span></div>
     </div>
   </div>
 </div>
@@ -1718,13 +1719,15 @@ html[data-theme="dark"][data-icons="color"] [data-ic] { box-shadow: 0 0 0 1px rg
       <div class="wn-handle"></div>
       <div class="wn-header">
         <span class="wn-badge">🆕 Yenilikler</span>
-        <span class="wn-ver">v2.50</span>
+        <span class="wn-ver">v2.53</span>
       </div>
     </div>
     <div class="wn-scroll-wrap">
       <div class="wn-scroll" id="wnScroll">
         <ul class="wn-list">
           <li>🗂️ Yeni: Veri merkezi (üstteki 🗂️ düğmesi) — tüm uygulamaları tek dosyada yedekleyin, ortak öğrenci havuzunu yönetin, isteğe bağlı Google Drive eşitleyin</li>
+          <li>🔒 1 Temmuz 2027 tarihinde proje kapanır: o tarihten sonra uygulamalar açılışta kapanış ekranı gösterir (veriler silinmez, yedek alınabilir)</li>
+          <li>📢 Proje duyurusu: 1 Temmuz 2027 tarihinde sonlandırılacaktır — girişte bilgilendirme gösterilir</li>
           <li>🔄 Yeni uygulama: Dönüştürücü (Diğer bölümünde) — tema ve toplu yedek ile uyumlu, çevrimdışı çalışır</li>
           <li>💊 Yeni uygulama: İlaç Takip (Sağlık bölümünde) — tema, renk ve toplu yedek ile uyumlu</li>
           <li>🎨 Açık/koyu tema ve renk artık tüm uygulamalarla ortak</li>
@@ -1857,7 +1860,7 @@ const apps = {
 };
 
 // ── WHATS NEW ──
-const WN_VERSION = 'v2.50';
+const WN_VERSION = 'v2.53';
 function showWhatsNew() {
   const neverShow = localStorage.getItem('wn_never_' + WN_VERSION) === '1';
   if (neverShow) return;
@@ -3735,6 +3738,95 @@ SBM_HUB.addTab('havuz','👥 Öğrenciler',function(p){
   }catch(e){}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',q);else q();
   setTimeout(q,500);setTimeout(q,1500);
+})();
+
+
+/* Proje sonlandırma duyurusu (1 Temmuz 2027) */
+(function(){
+  var END=new Date(2027,6,1),KEY='sbm_sunset_ack';
+  var DAY=864e5;
+  function left(){var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((END-t)/DAY);}
+  var KEY2='sbm_sunset_last';
+  function dayNo(){var t=new Date();return Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY);}
+  function getLast(){try{var v=localStorage.getItem(KEY2);return v===null?null:parseInt(v,10);}catch(e){return null;}}
+  function setLast(){try{localStorage.setItem(KEY2,String(dayNo()));}catch(e){}}
+  /* Aralık: son 30 günde her gün, öncesinde 10 günde bir */
+  function interval(d){return d<=30?1:10;}
+  var css=document.createElement('style');
+  css.textContent='#sunBg{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s}'+
+  '#sunBg.open{opacity:1;pointer-events:all}'+
+  '#sunBox{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:var(--radius,18px);width:100%;max-width:440px;max-height:90vh;overflow:auto;padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}'+
+  '#sunBox h3{font-size:19px;margin:0 0 10px;font-family:inherit}'+
+  '#sunBox p{font-size:14.5px;line-height:1.55;margin:0 0 10px;color:var(--text)}'+
+  '#sunBox .sun-big{font-size:15.5px;font-weight:700}'+
+  '#sunBox .sun-cnt{display:inline-block;margin:2px 0 12px;padding:6px 12px;border-radius:999px;background:var(--glow2,rgba(128,128,128,.18));color:var(--accent2,var(--accent));font-weight:700;font-size:13px}'+
+  '#sunBox ul{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.55;color:var(--text)}'+
+  '#sunBox button{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);cursor:pointer;font:inherit;font-weight:600;font-size:15px;margin-top:8px;background:transparent;color:var(--text)}'+
+  '#sunBox button.sun-ok{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)}';
+  document.head.appendChild(css);
+  var bg=document.createElement('div');bg.id='sunBg';
+  document.body.appendChild(bg);
+  function build(){
+    var d=left(),over=d<=0;
+    var cnt=over?'Süre doldu':(d===1?'Son 1 gün':d+' gün kaldı');
+    bg.innerHTML='<div id="sunBox" role="dialog" aria-modal="true"><h3>📢 Önemli duyuru</h3>'+
+      (over?'<p class="sun-big">sebasmobil projesi 1 Temmuz 2027 tarihinde sonlandırıldı.</p>':'<p class="sun-big">sebasmobil projesi <u>1 Temmuz 2027</u> tarihinde sonlandırılacaktır.</p>')+
+      '<span class="sun-cnt">⏳ '+cnt+'</span>'+
+      '<p>Bu tarihte ana uygulama ve içindeki tüm uygulamalar için çalışma sona erecektir. Uygulama verilerin yalnızca bu cihazın tarayıcısında saklandığı için, kaybetmemek adına şunları yapmanı öneririm:</p>'+
+      '<ul><li><b>💾 Her şeyi yedekle:</b> Veri merkezindeki Yedek sekmesinden tüm uygulamaların verisini tek dosyaya indir.</li>'+
+      '<li>İstersen uygulamaların kendi yedek düğmelerini de kullan.</li>'+
+      '<li>Yedek dosyasını telefon dışında da (Drive, e-posta, bilgisayar) sakla.</li></ul>'+
+      '<button class="sun-ok" id="sunOk" type="button">Tamam, anladım</button>'+
+      '<button id="sunBk" type="button">💾 Şimdi yedekle</button></div>';
+    document.getElementById('sunOk').onclick=function(){bg.classList.remove('open');document.body.style.overflow='';};
+    document.getElementById('sunBk').onclick=function(){bg.classList.remove('open');document.body.style.overflow='';try{SBM_HUB.open('yedek');}catch(e){}};
+  }
+  function maybe(){
+    var d=left();if(d<=0)return;
+    var last=getLast();
+    if(last!==null&&dayNo()-last<interval(d)&&dayNo()>=last)return;
+    setLast();build();bg.classList.add('open');document.body.style.overflow='hidden';
+  }
+  if(document.readyState==='complete')setTimeout(maybe,400);else window.addEventListener('load',function(){setTimeout(maybe,400);});
+  window.SBM_SUNSET={show:function(){build();bg.classList.add('open');}};
+})();
+
+(function(){
+  /* sebasmobil projesi kapanış kilidi: 1 Temmuz 2027 00:00 (Türkiye saati) */
+  var END=Date.UTC(2027,5,30,21,0,0);
+  if(Date.now()<END)return;
+  function go(){
+    if(document.getElementById('sbmLock'))return;
+    var st=document.createElement('style');
+    st.textContent='html,body{overflow:hidden!important}#sbmLock{position:fixed;inset:0;z-index:2147483647;background:#0f1320;color:#f2f4f8;display:flex;align-items:center;justify-content:center;padding:22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}#sbmLock .bx{max-width:420px;width:100%}#sbmLock h1{font-size:24px;margin:0 0 12px}#sbmLock p{font-size:15.5px;line-height:1.6;margin:0 0 12px;color:#d6dae6}#sbmLock .em{font-size:56px;margin-bottom:10px}#sbmLock a,#sbmLock button{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:14px;border-radius:12px;border:1px solid #3a4260;background:#4f6df5;color:#fff;font:600 15px/1.2 system-ui,sans-serif;text-decoration:none;cursor:pointer}#sbmLock small{display:block;margin-top:14px;color:#8b93ad;font-size:12px}';
+    document.head.appendChild(st);
+    var d=document.createElement('div');d.id='sbmLock';d.setAttribute('role','alertdialog');
+    var home=location.protocol==='file:'?'#':location.origin+'/';
+    d.innerHTML='<div class="bx"><div class="em">👋</div><h1>Proje sonlandırıldı</h1>'+
+      '<p>sebasmobil projesi <b>1 Temmuz 2027</b> tarihinde sonlandırılmıştır. Bu uygulama artık kullanıma kapalıdır.</p>'+
+      '<p>Bugüne kadar kullandığın için teşekkürler.</p>'+
+      '<div id="sbmLockAct"></div><small>Verilerin silinmedi; yalnızca bu cihazda, tarayıcıda duruyor.</small></div>';
+    document.body.appendChild(d);
+    var act=document.getElementById('sbmLockAct');
+    if(window.SBM_BK&&window.SBM_BK.collect){
+      var b=document.createElement('button');b.type='button';b.textContent='💾 Tüm verilerimi yedek dosyası olarak indir';
+      b.onclick=function(){b.disabled=true;b.textContent='Hazırlanıyor…';
+        window.SBM_BK.collect({idb:true,skipHealth:false}).then(function(data){
+          var blob=new Blob([JSON.stringify(data)],{type:'application/json'}),n=new Date(),p=function(x){return String(x).padStart(2,'0');};
+          var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sebasmobil-yedek-'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'.json';document.body.appendChild(a);a.click();
+          setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+          b.disabled=false;b.textContent='✓ İndirildi · tekrar indir';
+        }).catch(function(e){b.disabled=false;b.textContent='Yedek alınamadı, tekrar dene';});};
+      act.appendChild(b);
+    }else{
+      var a=document.createElement('a');a.href=home;a.textContent='💾 Verilerimi yedeklemek için ana sayfaya git';act.appendChild(a);
+    }
+    setInterval(function(){
+      try{document.querySelectorAll('audio,video').forEach(function(m){try{m.pause()}catch(e){}});}catch(e){}
+      try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}
+    },1000);
+  }
+  if(document.body)go();else document.addEventListener('DOMContentLoaded',go);
 })();
 
 </script>
